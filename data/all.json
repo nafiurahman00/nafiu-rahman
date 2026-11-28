@@ -560,7 +560,7 @@
           "text": "Re-run cached mutants when test files are edited, added or deleted, by storing a hash of each test file, so weakening a test no longer leaves its mutants reported as killed",
           "pr": 635,
           "url": "https://github.com/boxed/mutmut/pull/635",
-          "status": "open"
+          "status": "merged"
         },
         {
           "text": "Remove deleted test files from the mutants/ copy so stale tests stop killing mutants",
@@ -632,6 +632,94 @@
           "pr": 21,
           "url": "https://github.com/iitzco/deepbrain/pull/21",
           "status": "open"
+        }
+      ]
+    },
+    {
+      "repo": "offline-tex-editor/offline-tex-editor",
+      "hidden": true,
+      "url": "https://github.com/offline-tex-editor/offline-tex-editor",
+      "description": "A LaTeX editor that runs on your own machine and opens in your browser.",
+      "contributions": [
+        {
+          "text": "Made compile problems show up in the error list instead of failing silently: unclosed braces, pdfTeX's own errors, and Lua and BibTeX errors, each listed once",
+          "status": "merged",
+          "prs": [
+            {
+              "pr": 1,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/1"
+            },
+            {
+              "pr": 6,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/6"
+            },
+            {
+              "pr": 7,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/7"
+            },
+            {
+              "pr": 8,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/8"
+            }
+          ]
+        },
+        {
+          "text": "Made projects with the main document in a subfolder work: compiling in that folder, completing file names relative to it, and adding files to the folder that was clicked",
+          "status": "merged",
+          "prs": [
+            {
+              "pr": 4,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/4",
+              "issue": 2,
+              "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/2"
+            },
+            {
+              "pr": 5,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/5"
+            },
+            {
+              "pr": 16,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/16"
+            }
+          ]
+        },
+        {
+          "text": "Extended autocompletion to commands from \\NewDocumentCommand, \\DeclareRobustCommand and \\newtheorem, and fixed label completion for \\href and \\hyperref",
+          "status": "merged",
+          "prs": [
+            {
+              "pr": 10,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/10"
+            },
+            {
+              "pr": 11,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/11"
+            }
+          ]
+        },
+        {
+          "text": "Added Ctrl/Cmd+B and Ctrl/Cmd+I for bold and italic, pasting or dropping images into the editor, and downloading the project's sources as a .zip",
+          "status": "merged",
+          "prs": [
+            {
+              "pr": 17,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/17",
+              "issue": 12,
+              "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/12"
+            },
+            {
+              "pr": 19,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/19",
+              "issue": 13,
+              "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/13"
+            },
+            {
+              "pr": 18,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/18",
+              "issue": 14,
+              "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/14"
+            }
+          ]
         }
       ]
     }

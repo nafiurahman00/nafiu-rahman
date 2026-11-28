@@ -335,6 +335,23 @@ function row(label, body) {
   return '<li class="row"><div class="row-label">' + esc(label) + '</div><div class="row-body">' + body + '</div></li>';
 }
 
+/* "PR #483" for one PR; "PRs #4, #5, #16, from issue #2" when a bullet groups several.
+   Issues are listed only when the entry names them (ones the author opened). */
+function contributionRefs(c) {
+  if (!c.prs) {
+    return c.issue
+      ? 'reported in ' + extLink(c.issueUrl, 'issue #' + c.issue) + ', fixed in ' + extLink(c.url, 'PR #' + c.pr)
+      : extLink(c.url, 'PR #' + c.pr);
+  }
+  var byPr = c.prs.slice().sort(function (a, b) { return a.pr - b.pr; });
+  var byIssue = c.prs.filter(function (p) { return p.issue; }).sort(function (a, b) { return a.issue - b.issue; });
+  var prs = byPr.map(function (p) { return extLink(p.url, '#' + p.pr); });
+  var issues = byIssue.map(function (p) { return extLink(p.issueUrl, '#' + p.issue); });
+  var out = (prs.length > 1 ? 'PRs ' : 'PR ') + prs.join(', ');
+  if (issues.length) out += ', from ' + (issues.length > 1 ? 'issues ' : 'issue ') + issues.join(', ');
+  return out;
+}
+
 /* Projects page: personal projects, then open source contributions. */
 function renderProjects(projects, opensource) {
   var html = '';
@@ -353,8 +370,9 @@ function renderProjects(projects, opensource) {
     });
   }
 
-  /* Only merged PRs are shown; open ones stay in data/opensource.json until merged. */
-  var shown = (opensource || []).map(function (o) {
+  /* Only merged PRs are shown; open ones stay in data/opensource.json until merged.
+     An entry with "hidden": true is kept in the data but not shown. */
+  var shown = (opensource || []).filter(function (o) { return !o.hidden; }).map(function (o) {
     return { o: o, prs: o.contributions.filter(function (c) { return c.status === 'merged'; }) };
   }).filter(function (x) { return x.prs.length; });
 
@@ -365,10 +383,7 @@ function renderProjects(projects, opensource) {
       if (x.o.description) html += '<p class="proj-desc">' + esc(x.o.description) + '</p>';
       html += '<ul class="proj-list">';
       x.prs.forEach(function (c) {
-        var refs = c.issue
-          ? 'reported in ' + extLink(c.issueUrl, 'issue #' + c.issue) + ', fixed in ' + extLink(c.url, 'PR #' + c.pr)
-          : extLink(c.url, 'PR #' + c.pr);
-        html += '<li>' + esc(c.text) + ' (' + refs + ')</li>';
+        html += '<li>' + esc(c.text) + ' (' + contributionRefs(c) + ')</li>';
       });
       html += '</ul></div>';
     });

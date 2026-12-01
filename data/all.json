@@ -8,7 +8,7 @@
     "googlescholar": "https://scholar.google.com/citations?user=VComsdEAAAAJ&hl=en",
     "linkedin": "https://www.linkedin.com/in/mdnafiurahman/",
     "github": "https://github.com/nafiurahman00",
-    "bio": "Hi! I am a Lecturer at BRAC University. In Summer 2026, I was a Summer Research Intern at UIUC through the UIUC++ SRSE program. I graduated with honors in CSE from BUET in 2025, where my thesis sparked my passion for Software Engineering research. My work focuses on AI4SE, specifically using Large Language Models for software security problems such as secret detection, and on software testing, where I study whether tests actually check the behavior they cover. My long-term goal is to build intelligent tools that improve developer productivity and software reliability.",
+    "bio": "Hi! I am a Lecturer at BRAC University. In Summer 2026, I was a remote Summer Research Intern at UIUC through the UIUC++ SRSE program. I graduated with honors in CSE from BUET in 2025, where my thesis sparked my passion for Software Engineering research. My work focuses on AI4SE, specifically using Large Language Models for software security problems such as secret detection, and on software testing, where I study whether tests actually check the behavior they cover. My long-term goal is to build intelligent tools that improve developer productivity and software reliability.",
     "image": "img/nfu.jpg",
     "imagecaption": "Picture taken at Phe Phe Falls",
     "cv": "cv/Md_Nafiu_Rahman_Resume.pdf",
@@ -294,12 +294,12 @@
       "company": "University of Illinois Urbana-Champaign (UIUC)",
       "companyLink": "https://www.shinhwei.com/",
       "department": "UIUC++ Summer Research in Software Engineering (SRSE) 2026",
-      "location": "Urbana-Champaign, IL",
+      "location": "Remote",
       "duration": "May 2026 – July 2026",
       "startDate": "May 2026",
       "endDate": "July 2026",
       "type": "Research Internship",
-      "description": "Worked as a Summer Research Intern under the supervision of <a href=\"https://www.shinhwei.com/\" target=\"_blank\" rel=\"external nofollow noopener\">Dr. Shin Hwei Tan</a> as part of the UIUC++ SRSE program."
+      "description": "Worked remotely as a Summer Research Intern under the supervision of <a href=\"https://www.shinhwei.com/\" target=\"_blank\" rel=\"external nofollow noopener\">Dr. Shin Hwei Tan</a> as part of the UIUC++ SRSE program."
     },
     {
       "title": "Lecturer",
@@ -463,7 +463,7 @@
     {
       "date": "May 2026",
       "title": "Summer Research Intern at UIUC",
-      "description": "Joined as a Summer Research Intern at the University of Illinois Urbana-Champaign (UIUC) under the UIUC++ Summer Research in Software Engineering (SRSE) 2026 program, supervised by <a href=\"https://www.shinhwei.com/\" target=\"_blank\" rel=\"external nofollow noopener\">Dr. Shin Hwei Tan</a>.",
+      "description": "Joined as a remote Summer Research Intern at the University of Illinois Urbana-Champaign (UIUC) under the UIUC++ Summer Research in Software Engineering (SRSE) 2026 program, supervised by <a href=\"https://www.shinhwei.com/\" target=\"_blank\" rel=\"external nofollow noopener\">Dr. Shin Hwei Tan</a>.",
       "link": "https://www.shinhwei.com/"
     },
     {

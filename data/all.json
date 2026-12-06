@@ -358,41 +358,57 @@
   ],
   "skills": {
     "technicalSkills": {
-      "Data Science & ML": [
+      "Programming Languages": [
         "Python",
+        "Java",
+        "C/C++",
+        "JavaScript / TypeScript",
+        "Go",
+        "Dart",
+        "PHP",
+        "Bash"
+      ],
+      "Testing & Program Analysis": [
+        "JaCoCo",
+        "PIT (mutation testing)",
+        "JUnit 5",
+        "Playwright"
+      ],
+      "ML & LLMs": [
+        "PyTorch",
+        "Hugging Face (Transformers, Datasets)",
+        "LLM fine-tuning (LoRA)",
+        "TensorFlow",
+        "scikit-learn",
         "NumPy",
         "Pandas",
-        "scikit-learn",
-        "PyTorch",
-        "TensorFlow",
         "Torchvision"
+      ],
+      "Web & Mobile": [
+        "React",
+        "Node.js / Express",
+        "FastAPI",
+        "Spring Boot",
+        "Svelte",
+        "Tailwind CSS",
+        "HTML/CSS",
+        "Flutter"
       ],
       "Databases": [
         "PostgreSQL",
         "PL/pgSQL",
+        "MySQL",
         "MongoDB",
+        "Supabase",
         "Firebase Firestore"
       ],
-      "Full-Stack": [
-        "Node.js (backend)",
-        "HTML/CSS",
-        "Svelte",
-        "Flutter"
-      ],
-      "Languages": [
-        "C/C++",
-        "Python",
-        "Java",
-        "JavaScript / TypeScript",
-        "PHP",
-        "Bash",
-        "Dart"
+      "Tools": [
+        "Git",
+        "Docker",
+        "Linux",
+        "LaTeX"
       ]
-    },
-    "spokenLanguages": [
-      "English (proficient)",
-      "Bengali (native)"
-    ]
+    }
   },
   "talks": [
     {

@@ -92,11 +92,11 @@ function buildTopbar(profile, active) {
   var bar = document.getElementById('topbar');
   if (!bar) return;
   var html = '<div class="topbar-inner"><a class="brand' + (active === 'about' ? ' active' : '') + '" href="index.html">' +
-    esc(profile.name) + '</a><nav class="site-nav" aria-label="Main"><ul>';
+    esc(profile.name) + '</a><div class="topbar-main"><nav class="site-nav" aria-label="Main"><ul>';
   NAV.forEach(function (n) {
     html += '<li><a href="' + n.href + '"' + (n.id === active ? ' class="active" aria-current="page"' : '') + '>' + n.label + '</a></li>';
   });
-  html += '</ul></nav><button class="theme-toggle" id="theme-toggle" type="button"></button></div>';
+  html += '</ul></nav><button class="theme-toggle" id="theme-toggle" type="button"></button></div></div>';
   bar.innerHTML = html;
 
   var toggle = document.getElementById('theme-toggle');
@@ -104,7 +104,7 @@ function buildTopbar(profile, active) {
   toggle.addEventListener('click', function () {
     var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    try { localStorage.setItem('site-theme', next); } catch (e) { }
+    try { localStorage.setItem('theme-pref', next); } catch (e) { }
     updateToggle(toggle);
   });
 }
@@ -354,13 +354,18 @@ function serviceList(services) {
   return rows ? '<div class="kv">' + rows + '</div>' : '<p>No service listed yet.</p>';
 }
 
+/* Each name stays on one line, so "scikit-learn" never splits at its hyphen. */
+function skillItems(list) {
+  return list.map(function (x) { return '<span class="skill">' + esc(x) + '</span>'; }).join(', ');
+}
+
 function skillsList(skills) {
   if (!skills) return '';
   var rows = '';
   Object.keys(skills.technicalSkills || {}).forEach(function (cat) {
-    rows += kvRow(cat, skills.technicalSkills[cat].map(esc).join(', '));
+    rows += kvRow(cat, skillItems(skills.technicalSkills[cat]));
   });
-  if (skills.spokenLanguages) rows += kvRow('Spoken Languages', skills.spokenLanguages.map(esc).join(', '));
+  if (skills.spokenLanguages) rows += kvRow('Spoken Languages', skillItems(skills.spokenLanguages));
   return '<div class="kv">' + rows + '</div>';
 }
 

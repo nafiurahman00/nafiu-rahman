@@ -5,7 +5,10 @@
    or directly with `node scripts/build.js`. Vercel also runs it on every deploy
    (vercel.json buildCommand), so the deployed pages always match the deployed files.
 
-   Cache safety: every local CSS, JS, font and image link gets ?v=<hash of the file's
+   The stylesheet is placed inside each page, so nothing blocks the first paint; pages are
+   revalidated on every visit, so a style change shows up at once.
+
+   Cache safety: every local JS, font and image link gets ?v=<hash of the file's
    content>. vercel.json lets browsers keep ?v= files for a year, and makes everything
    else (the pages, the CV, the data) revalidate on every visit. A changed file therefore
    always gets a new link from a freshly checked page, and no browser keeps old content. */
@@ -112,6 +115,14 @@ function fontFaces() {
   return css;
 }
 
+/* assets/css/minimal.css without comments and runs of whitespace, for the inline <style>. */
+function inlineCSS() {
+  var css = fs.readFileSync(path.join(ROOT, 'assets', 'css', 'minimal.css'), 'utf8');
+  return css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ')
+    .replace(/\s*([{};,>])\s*/g, '$1').replace(/;}/g, '}').trim();
+}
+var CSS = inlineCSS();
+
 function attr(s) {
   return String(s).replace(/&(?!amp;)/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 }
@@ -143,13 +154,18 @@ function head(p) {
   h += '\t<link rel="preload" href="' + asset('assets/fonts/lato-400-latin.woff2') + '" as="font" type="font/woff2" crossorigin>\n';
   h += '\t<link rel="preload" href="' + asset('assets/fonts/lato-700-latin.woff2') + '" as="font" type="font/woff2" crossorigin>\n';
   h += "\t<script>(function () { try { var t = localStorage.getItem('theme-pref') || 'light'; document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>\n";
-  h += '\t<style>\n' + fontFaces() + '\t</style>\n';
-  h += '\t<link rel="stylesheet" href="' + asset('assets/css/minimal.css') + '">\n';
+  h += '\t<style>\n' + fontFaces() + CSS + '\n\t</style>\n';
   if (home) {
+    // Google Analytics loads only on the real address, so local tests and Vercel preview
+    // links do not count as visits.
     h += '\n\t<!-- Google Analytics -->\n';
-    h += '\t<script async src="https://www.googletagmanager.com/gtag/js?id=G-ZV0B4L7RW1"></script>\n';
-    h += '\t<script>\n\t\twindow.dataLayer = window.dataLayer || [];\n\t\tfunction gtag() { dataLayer.push(arguments); }\n' +
-      "\t\tgtag('js', new Date());\n\t\tgtag('config', 'G-ZV0B4L7RW1');\n\t</script>\n";
+    h += "\t<script>\n\t\tif (location.hostname === '" + new URL(SITE).hostname + "') {\n" +
+      '\t\t\twindow.dataLayer = window.dataLayer || [];\n' +
+      '\t\t\twindow.gtag = function () { dataLayer.push(arguments); };\n' +
+      "\t\t\tgtag('js', new Date());\n\t\t\tgtag('config', 'G-ZV0B4L7RW1');\n" +
+      "\t\t\tvar ga = document.createElement('script'); ga.async = true;\n" +
+      "\t\t\tga.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZV0B4L7RW1'; document.head.appendChild(ga);\n" +
+      '\t\t}\n\t</script>\n';
     h += '\t<script type="application/ld+json">\n' + JSON.stringify({
       '@context': 'https://schema.org',
       '@type': 'Person',
@@ -171,10 +187,10 @@ function page(p) {
   out += '\t<header class="topbar" id="topbar">' + R.topbarHTML(data.profile, p.page) + '</header>\n';
   out += '\t<div class="layout">\n';
   out += '\t<aside class="sidebar" id="sidebar">' + R.sidebarHTML(data.profile) + '</aside>\n';
-  out += '\t<div class="wrapper">\n\t\t<section data-page="' + p.page + '">\n';
+  out += '\t<main class="wrapper">\n\t\t<section data-page="' + p.page + '">\n';
   if (p.heading) out += '\t\t\t<h1 class="page-title">' + p.heading + '</h1>\n';
   out += '\t\t\t<div id="' + p.id + '">' + p.body(data) + '</div>\n';
-  out += '\t\t</section>\n\t</div>\n\t</div>\n';
+  out += '\t\t</section>\n\t</main>\n\t</div>\n';
   out += '\t<footer class="site-footer" id="site-footer">' + R.footerHTML(data.profile) + '</footer>\n';
   out += '\t<script src="' + asset('js/minimal.js') + '" defer></script>\n';
   out += '</body>\n\n</html>\n';

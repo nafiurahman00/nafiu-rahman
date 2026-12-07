@@ -40,6 +40,11 @@ var THEME_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
   '<circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.3"/>' +
   '<path fill="currentColor" d="M8 1.5a6.5 6.5 0 0 1 0 13z"/></svg>';
 
+/* Phone menu button: three bars, a cross while the menu is open. Chevron for the Contact button. */
+var MENU_ICON = '<svg class="i-open" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13"/></svg>';
+var CLOSE_ICON = '<svg class="i-close" viewBox="0 0 18 18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 4l10 10M14 4L4 14"/></svg>';
+var CHEVRON_ICON = '<svg class="chev" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M2.5 4.5L6 8l3.5-3.5"/></svg>';
+
 function icon(name) {
   return '<svg class="ic ic-' + name + '" viewBox="' + ICONS[name][0] + '" aria-hidden="true" focusable="false">' +
     '<path fill="currentColor" d="' + ICONS[name][1] + '"/></svg>';
@@ -92,11 +97,12 @@ function buildTopbar(profile, active) {
   var bar = document.getElementById('topbar');
   if (!bar) return;
   var html = '<div class="topbar-inner"><a class="brand' + (active === 'about' ? ' active' : '') + '" href="index.html">' +
-    esc(profile.name) + '</a><div class="topbar-main"><nav class="site-nav" aria-label="Main"><ul>';
+    esc(profile.name) + '</a><div class="topbar-main"><nav class="site-nav" id="site-nav" aria-label="Main"><ul>';
   NAV.forEach(function (n) {
     html += '<li><a href="' + n.href + '"' + (n.id === active ? ' class="active" aria-current="page"' : '') + '>' + n.label + '</a></li>';
   });
-  html += '</ul></nav><button class="theme-toggle" id="theme-toggle" type="button"></button></div></div>';
+  html += '</ul></nav><button class="theme-toggle" id="theme-toggle" type="button"></button>' +
+    '<button class="menu-toggle" id="menu-toggle" type="button" aria-controls="site-nav">' + MENU_ICON + CLOSE_ICON + '</button></div></div>';
   bar.innerHTML = html;
 
   var toggle = document.getElementById('theme-toggle');
@@ -107,11 +113,31 @@ function buildTopbar(profile, active) {
     try { localStorage.setItem('theme-pref', next); } catch (e) { }
     updateToggle(toggle);
   });
+
+  // Phone menu (the button only shows below 900px): opens the section list under the bar.
+  // The icons stay in place (CSS swaps them), so a tap never lands on a removed element.
+  var menu = document.getElementById('menu-toggle');
+  var setMenu = function (open) {
+    bar.classList.toggle('nav-open', open);
+    menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  setMenu(false);
+  menu.addEventListener('click', function () { setMenu(!bar.classList.contains('nav-open')); });
+  document.addEventListener('click', function (e) {
+    // composedPath is fixed when the click starts, so it still holds the bar even if the
+    // tapped element changed meanwhile.
+    var path = e.composedPath ? e.composedPath() : [e.target];
+    if (bar.classList.contains('nav-open') && path.indexOf(bar) === -1 && !bar.contains(e.target)) setMenu(false);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && bar.classList.contains('nav-open')) { setMenu(false); menu.focus(); }
+  });
 }
 
 function updateToggle(btn) {
   var dark = document.documentElement.getAttribute('data-theme') === 'dark';
-  btn.innerHTML = THEME_ICON;
+  if (!btn.firstChild) btn.innerHTML = THEME_ICON; // same icon in both themes; drawing it once keeps taps stable
   btn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
   btn.setAttribute('title', dark ? 'Light mode' : 'Dark mode');
 }
@@ -144,10 +170,20 @@ function buildSidebar(profile) {
   if (profile.linkedin) link('linkedin', profile.linkedin, 'LinkedIn', true);
   if (profile.cv) link('cv', profile.cv, 'CV', true);
 
+  // On phones the links fold away behind a Contact button; on wider screens the button is hidden.
   side.innerHTML = '<div class="side-inner">' + photo +
     '<div class="side-id"><div class="side-name">' + esc(profile.name) + '</div>' +
-    (role ? '<p class="side-role">' + esc(role) + '</p>' : '') + '</div>' +
-    '<ul class="side-links">' + items.join('') + '</ul></div>';
+    (role ? '<p class="side-role">' + esc(role) + '</p>' : '') +
+    '<button class="contact-toggle" id="contact-toggle" type="button" aria-expanded="false" aria-controls="side-links">' +
+    icon('email') + '<span>Contact</span>' + CHEVRON_ICON + '</button></div>' +
+    '<ul class="side-links" id="side-links">' + items.join('') + '</ul></div>';
+
+  var btn = document.getElementById('contact-toggle');
+  btn.addEventListener('click', function () {
+    var open = !side.classList.contains('contact-open');
+    side.classList.toggle('contact-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
 }
 
 function buildFooter(profile) {
@@ -328,7 +364,8 @@ function talksList(talks) {
     if (t.videoLink) links.push(extLink(t.videoLink, 'video'));
     if (t.slidesLink) links.push(extLink(t.slidesLink, 'slides'));
     if (t.preprintLink) links.push(extLink(t.preprintLink, 'paper'));
-    html += '<li class="entry"><div class="entry-title">' + esc(t.title) + '</div>' +
+    var href = t.videoLink || t.slidesLink || t.preprintLink; // the title opens the recording when there is one
+    html += '<li class="entry"><div class="entry-title">' + (href ? extLink(href, esc(t.title)) : esc(t.title)) + '</div>' +
       '<div class="pub-links">' + (t.venue ? '<span class="talk-venue">' + esc(t.venue) + '</span>' : '') +
       links.join('') + '</div></li>';
   });

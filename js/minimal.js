@@ -199,6 +199,7 @@ function renderHome(data) {
   setHTML('about-content',
     '<h1 class="page-title">About</h1>' +
     '<p class="bio">' + data.profile.bio + '</p>' +
+    '<p class="bio">All of my publications can be found <a href="research.html">here</a>.</p>' +
     '<h2 class="page-section-title">News</h2>' + newsHeadlines(data.news, HOME_NEWS) +
     (data.news.length > HOME_NEWS ? '<p class="more"><a href="news.html">All news &rarr;</a></p>' : ''));
 }

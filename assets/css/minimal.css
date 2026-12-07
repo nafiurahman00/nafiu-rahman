@@ -211,6 +211,7 @@ a.side-item:hover { color: var(--accent); text-decoration: none; }
 .page-title + div > .page-section-title:first-child { margin-top: 0; }
 .more { margin: 12px 0 0; font-size: 0.9375rem; }
 .bio { margin: 0; }
+.bio + .bio { margin-top: 14px; }
 
 /* ------------------------------------------------------------------ news */
 

@@ -59,6 +59,7 @@ A static site deployed by Vercel from `main` to https://nafiu-rahman.vercel.app.
   - **The other pages** go straight into their sections, each with a ruled heading. A visually hidden `<h1>` names the page for screen readers.
 - **Fonts and photo:** Lato throughout, and a circular photo (the owner asked for circular earlier, even though the reference uses a rounded rectangle).
 - **Line breaks:** don't force them, and don't use `text-wrap: balance` or `pretty`. Titles should break only at the column edge.
+- **Alignment:** text is left-aligned, the bio included. The owner chose this over justified text, which left wide gaps between words.
 - **Links:**
   - Links are blue, `#0f56a8` (7.2:1). This is a deeper shade of the template's `#1772d0`, which is only 4.8:1.
   - On hover they turn orange, `#a64f06`.

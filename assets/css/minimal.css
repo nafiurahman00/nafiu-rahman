@@ -157,7 +157,6 @@ a:focus-visible, button:focus-visible, .news-box:focus-visible {
 }
 .name { margin-bottom: 2px; font-size: 2.25rem; font-weight: 400; letter-spacing: -0.005em; text-align: center; }
 .role { margin-bottom: 18px; color: var(--soft); text-align: center; }
-.bio { text-align: justify; }
 .bio + .bio { margin-top: 10px; }
 
 .intro-photo img {
@@ -349,7 +348,6 @@ section > h2 {
   .intro-photo img { width: 150px; height: 150px; }
   .name { font-size: 1.875rem; }
   .role { margin-bottom: 14px; }
-  .bio { text-align: left; }
   /* The row wraps here, so spacing replaces the slashes (no slash left dangling at a line end). */
   .contacts { gap: 8px 18px; margin-top: 20px; }
   .contacts .sep { display: none; }

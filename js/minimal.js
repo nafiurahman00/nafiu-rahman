@@ -1,5 +1,5 @@
-/* Buttons on the pre-built pages: theme toggle, phone menu, Contact button, BibTeX panels.
-   The pages themselves are written by scripts/build.js from data/all.json. */
+/* Buttons on the pre-built page: the theme toggle, the phone menu and the BibTeX show/copy buttons.
+   The page itself is written by scripts/build.js from data/*.json. */
 (function () {
   var root = document.documentElement;
 
@@ -20,35 +20,35 @@
     });
   }
 
-  /* Phone menu (the button only shows below 900px): opens the section list under the bar.
-     Both icons stay in the button and CSS shows one, so a tap never lands on a removed element. */
-  var bar = document.getElementById('topbar');
+  /* Phone menu (the button only shows below 720px): opens the page list under the name.
+     Closes on a second tap, a tap outside the menu, or Escape. */
+  var nav = document.getElementById('site-nav');
   var menu = document.getElementById('menu-toggle');
-  if (bar && menu) {
+  if (nav && menu) {
     var setMenu = function (open) {
-      bar.classList.toggle('nav-open', open);
+      nav.classList.toggle('nav-open', open);
       menu.setAttribute('aria-expanded', open ? 'true' : 'false');
       menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     };
-    menu.addEventListener('click', function () { setMenu(!bar.classList.contains('nav-open')); });
+    menu.addEventListener('click', function () { setMenu(!nav.classList.contains('nav-open')); });
     document.addEventListener('click', function (e) {
       var path = e.composedPath ? e.composedPath() : [e.target];
-      if (bar.classList.contains('nav-open') && path.indexOf(bar) === -1 && !bar.contains(e.target)) setMenu(false);
+      if (nav.classList.contains('nav-open') && path.indexOf(nav) === -1 && !nav.contains(e.target)) setMenu(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && bar.classList.contains('nav-open')) { setMenu(false); menu.focus(); }
+      if (e.key === 'Escape' && nav.classList.contains('nav-open')) { setMenu(false); menu.focus(); }
     });
   }
 
-  /* Contact button (phones): shows or hides the profile links. */
-  var side = document.getElementById('sidebar');
-  var contact = document.getElementById('contact-toggle');
-  if (side && contact) {
-    contact.addEventListener('click', function () {
-      var open = !side.classList.contains('contact-open');
-      side.classList.toggle('contact-open', open);
-      contact.setAttribute('aria-expanded', open ? 'true' : 'false');
-    });
+  /* News box: drop the bottom fade once the list is scrolled to its end (or does not overflow). */
+  var box = document.querySelector('.news-box');
+  if (box) {
+    var atEnd = function () {
+      box.parentNode.classList.toggle('at-end', box.scrollTop + box.clientHeight >= box.scrollHeight - 2);
+    };
+    box.addEventListener('scroll', atEnd, { passive: true });
+    window.addEventListener('resize', atEnd);
+    atEnd();
   }
 
   /* BibTeX: show/hide a paper's entry and copy it. */

@@ -1,5 +1,7 @@
-/* Builds the ten pages from data/*.json into finished HTML, so the first response a
-   visitor gets is the whole page (no script or data request before anything shows).
+/* Builds the site from data/*.json: Home (intro and news) plus one finished page per section
+   (Publications, Experience, Education, Projects, Talks, Service, Awards, Skills), and a small
+   forwarding page at each retired address listed in REDIRECTS. The first response a visitor
+   gets is the whole page (no script or data request before anything shows).
 
    Run through `python3 data/json_merge.py` (it merges the data files, then calls this),
    or directly with `node scripts/build.js`. Vercel also runs it on every deploy
@@ -43,58 +45,46 @@ DATA_FILES.forEach(function (k) {
 });
 var NAME = data.profile.name;
 
+/* The pages: nav is the menu entry to mark (render.js NAV), sections are render.js SECTIONS
+   ids in order. The home page opens with the intro (name, bio, photo, links). */
 var PAGES = [
-  {
-    file: 'index.html', page: 'about', id: 'about-content', heading: null, title: NAME,
-    desc: 'Md Nafiu Rahman - Lecturer at BRAC University, CS Graduate from BUET. Research in Software Engineering, AI4SE, and LLM-based secret detection.',
-    body: function (d) { return R.homeHTML(d); }
-  },
-  {
-    file: 'news.html', page: 'news', id: 'news-content', heading: 'News', title: 'News',
-    desc: 'Latest news and updates from Md Nafiu Rahman.',
-    body: function (d) { return R.newsList(d.news); }
-  },
-  {
-    file: 'research.html', page: 'research', id: 'research-content', heading: 'Publications', title: 'Publications',
-    desc: 'Publications, manuscripts and preprints by Md Nafiu Rahman.',
-    body: function (d) { return R.researchHTML(d.research, d.profile.name); }
-  },
-  {
-    file: 'work.html', page: 'work', id: 'work-content', heading: 'Work Experience', title: 'Work',
-    desc: 'Work experience of Md Nafiu Rahman.',
-    body: function (d) { return R.workList(d.work); }
-  },
-  {
-    file: 'education.html', page: 'education', id: 'education-content', heading: 'Education', title: 'Education',
-    desc: 'Education and academic background of Md Nafiu Rahman.',
-    body: function (d) { return R.educationList(d.education); }
-  },
-  {
-    file: 'projects.html', page: 'projects', id: 'projects-content', heading: 'Projects', title: 'Projects',
-    desc: 'Selected projects by Md Nafiu Rahman.',
-    body: function (d) { return R.projectsHTML(d.projects, d.opensource); }
-  },
-  {
-    file: 'talks.html', page: 'talks', id: 'talks-content', heading: 'Talks', title: 'Talks',
-    desc: 'Talks and presentations by Md Nafiu Rahman.',
-    body: function (d) { return R.talksList(d.talks || []); }
-  },
-  {
-    file: 'services.html', page: 'services', id: 'services-content', heading: 'Services', title: 'Services',
-    desc: 'Professional services and reviewing roles of Md Nafiu Rahman.',
-    body: function (d) { return R.serviceList(d.services); }
-  },
-  {
-    file: 'skills.html', page: 'skills', id: 'skills-content', heading: 'Technical Skills', title: 'Skills',
-    desc: 'Technical skills of Md Nafiu Rahman.',
-    body: function (d) { return R.skillsList(d.skills); }
-  },
-  {
-    file: 'awards.html', page: 'awards', id: 'awards-content', heading: 'Honors &amp; Awards', title: 'Awards',
-    desc: 'Honors and awards received by Md Nafiu Rahman.',
-    body: function (d) { return R.awardsList(d.achievements || []); }
-  }
+  { file: 'index.html', nav: 'home', title: NAME, intro: true, sections: ['news'],
+    desc: 'Md Nafiu Rahman - Lecturer at BRAC University, CS Graduate from BUET. Research in Software Engineering, AI4SE, and LLM-based secret detection.' },
+  { file: 'research.html', nav: 'publications', title: 'Publications', sections: ['publications', 'under-review'],
+    desc: 'Publications, manuscripts under review and preprints by Md Nafiu Rahman.' },
+  { file: 'work.html', nav: 'experience', title: 'Experience', sections: ['experience'],
+    desc: 'Work experience of Md Nafiu Rahman.' },
+  { file: 'education.html', nav: 'education', title: 'Education', sections: ['education'],
+    desc: 'Education and academic background of Md Nafiu Rahman.' },
+  { file: 'projects.html', nav: 'projects', title: 'Projects', sections: ['open-source', 'projects'],
+    desc: 'Open source contributions and projects by Md Nafiu Rahman.' },
+  { file: 'talks.html', nav: 'talks', title: 'Talks', sections: ['talks'],
+    desc: 'Talks and presentations by Md Nafiu Rahman.' },
+  { file: 'services.html', nav: 'service', title: 'Service', sections: ['service'],
+    desc: 'Professional services and reviewing roles of Md Nafiu Rahman.' },
+  { file: 'awards.html', nav: 'awards', title: 'Awards', sections: ['awards'],
+    desc: 'Honors and awards received by Md Nafiu Rahman.' },
+  { file: 'skills.html', nav: 'skills', title: 'Skills', sections: ['skills'],
+    desc: 'Technical skills of Md Nafiu Rahman.' }
 ];
+PAGES.forEach(function (p) { if (!p.intro) p.heading = p.title; });
+
+/* Retired addresses that forward to a section ('old.html': 'page.html#section-id'), so old
+   links and bookmarks still work. */
+var REDIRECTS = { 'news.html': 'index.html#news' };
+
+// Catch mistakes before anything is written: menu ids, section ids and forwarding targets.
+var byFile = {};
+PAGES.forEach(function (p) {
+  var inMenu = p.nav === 'home' ? p.file === 'index.html' : R.NAV.some(function (n) { return n.id === p.nav && n.href === p.file; });
+  if (!inMenu) throw new Error(p.file + ': no menu entry ' + p.nav);
+  p.sections.forEach(function (id) { if (R.SECTION_IDS.indexOf(id) === -1) throw new Error(p.file + ': unknown section ' + id); });
+  byFile[p.file] = p;
+});
+Object.keys(REDIRECTS).forEach(function (f) {
+  var t = REDIRECTS[f].split('#');
+  if (!byFile[t[0]] || byFile[t[0]].sections.indexOf(t[1]) === -1) throw new Error(f + ' forwards to a missing section: ' + REDIRECTS[f]);
+});
 
 /* Lato, self-hosted (SIL OFL 1.1, assets/fonts/OFL.txt). Declared in the page itself so the
    browser can request the fonts before the stylesheet arrives. */
@@ -153,7 +143,8 @@ function head(p) {
   h += '\t<link rel="apple-touch-icon" href="' + asset('img/apple-touch-icon.png') + '">\n';
   h += '\t<link rel="preload" href="' + asset('assets/fonts/lato-400-latin.woff2') + '" as="font" type="font/woff2" crossorigin>\n';
   h += '\t<link rel="preload" href="' + asset('assets/fonts/lato-700-latin.woff2') + '" as="font" type="font/woff2" crossorigin>\n';
-  h += "\t<script>(function () { try { var t = localStorage.getItem('theme-pref') || 'light'; document.documentElement.setAttribute('data-theme', t); } catch (e) {} })();</script>\n";
+  // Theme before first paint; the js class lets the CSS fold the phone menu only when the script can open it.
+  h += "\t<script>(function () { var r = document.documentElement; r.classList.add('js'); try { r.setAttribute('data-theme', localStorage.getItem('theme-pref') || 'light'); } catch (e) {} })();</script>\n";
   h += '\t<style>\n' + fontFaces() + CSS + '\n\t</style>\n';
   if (home) {
     // Google Analytics loads only on the real address, so local tests and Vercel preview
@@ -184,23 +175,31 @@ function page(p) {
   var out = '<!DOCTYPE html>\n<html lang="en">\n' +
     '<!-- Built by scripts/build.js from data/*.json. Do not edit by hand: change the data or the\n' +
     '     scripts, then run python3 data/json_merge.py. -->\n\n<head>\n' + head(p) + '</head>\n\n<body>\n';
-  out += '\t<header class="topbar" id="topbar">' + R.topbarHTML(data.profile, p.page) + '</header>\n';
-  out += '\t<div class="layout">\n';
-  out += '\t<aside class="sidebar" id="sidebar">' + R.sidebarHTML(data.profile) + '</aside>\n';
-  out += '\t<main class="wrapper">\n\t\t<section data-page="' + p.page + '">\n';
-  if (p.heading) out += '\t\t\t<h1 class="page-title">' + p.heading + '</h1>\n';
-  out += '\t\t\t<div id="' + p.id + '">' + p.body(data) + '</div>\n';
-  out += '\t\t</section>\n\t</main>\n\t</div>\n';
-  out += '\t<footer class="site-footer" id="site-footer">' + R.footerHTML(data.profile) + '</footer>\n';
+  out += '\t<div class="page">' + R.pageHTML(data, p) + '</div>\n';
   out += '\t<script src="' + asset('js/minimal.js') + '" defer></script>\n';
   out += '</body>\n\n</html>\n';
   return out;
 }
 
-PAGES.forEach(function (p) {
-  var html = page(p);
-  var file = path.join(ROOT, p.file);
-  var old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
-  if (old !== html) fs.writeFileSync(file, html);
-  console.log((old === html ? 'unchanged ' : 'built     ') + p.file + ' (' + Math.round(Buffer.byteLength(html) / 1024) + ' KB)');
-});
+/* A forwarding page: never indexed, points search engines at the page that now holds it. */
+function forward(target) {
+  var page = target.split('#')[0];
+  return '<!DOCTYPE html>\n<html lang="en">\n' +
+    '<!-- Built by scripts/build.js: this address forwards to the section that now holds it. -->\n<head>\n' +
+    '\t<meta charset="utf-8">\n\t<title>' + NAME + '</title>\n' +
+    '\t<meta name="robots" content="noindex">\n' +
+    '\t<link rel="canonical" href="' + SITE + (page === 'index.html' ? '/' : '/' + page) + '">\n' +
+    '\t<meta http-equiv="refresh" content="0; url=' + target + '">\n' +
+    "\t<script>location.replace('" + target + "');</script>\n" +
+    '</head>\n<body>\n\t<p>This page has moved <a href="' + target + '">here</a>.</p>\n</body>\n\n</html>\n';
+}
+
+function write(file, html) {
+  var full = path.join(ROOT, file);
+  var old = fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : '';
+  if (old !== html) fs.writeFileSync(full, html);
+  console.log((old === html ? 'unchanged ' : 'built     ') + file + ' (' + Math.max(1, Math.round(Buffer.byteLength(html) / 1024)) + ' KB)');
+}
+
+PAGES.forEach(function (p) { write(p.file, page(p)); });
+Object.keys(REDIRECTS).forEach(function (f) { write(f, forward(REDIRECTS[f])); });

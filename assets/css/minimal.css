@@ -82,7 +82,7 @@ a {
 }
 a:hover { color: var(--hover); }
 .paper-title a, .item-title a, .entry-title a, .contacts a, .paper-links a, .pub-links a, .site-nav a { text-decoration: none; }
-.paper-title a:hover, .item-title a:hover, .entry-title a:hover, .contacts a:hover span,
+.paper-title a:hover, .item-title a:hover, .entry-title a:hover, .contacts a:hover,
 .paper-links a:hover, .pub-links a:hover, .site-nav ul a:hover { text-decoration: underline; }
 a:focus-visible, button:focus-visible, .news-box:focus-visible {
   outline: 2px solid var(--link);
@@ -151,8 +151,9 @@ a:focus-visible, button:focus-visible, .news-box:focus-visible {
 
 .intro {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 200px;
-  gap: 44px;
+  /* The right column takes the width of its widest part: the photo or a line of links. */
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 40px;
   align-items: center;
 }
 .name { margin-bottom: 2px; font-size: 2.25rem; font-weight: 400; letter-spacing: -0.005em; text-align: center; }
@@ -168,23 +169,12 @@ a:focus-visible, button:focus-visible, .news-box:focus-visible {
   box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--line);
 }
 
-/* Profile links: one centered row, each with its own logo. */
-.contacts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 6px 0;
-  margin-top: 26px;
-}
-.contact { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
-.contact svg { flex: none; width: 15px; height: 15px; color: var(--text); }
-.contact .ic-scholar { color: #4285f4; }
-.contact .ic-linkedin { color: #0a66c2; }
-.contact .ic-orcid { color: #a6ce39; }
-:root[data-theme="dark"] .contact .ic-scholar { color: #8ab4f8; }
-:root[data-theme="dark"] .contact .ic-linkedin { color: #70b5f9; }
-.sep { margin: 0 9px; color: var(--faint); }
+/* Right column: the photo, then the profile links on two centered lines (plain text and
+   slashes, as in the template). */
+.intro-side { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.contacts { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+.contact-line { white-space: nowrap; }
+.sep { margin: 0 7px; color: var(--faint); }
 
 .callout {
   display: table;
@@ -344,13 +334,13 @@ section > h2 {
   .js .site-nav ul li { border-top: 1px solid var(--line); }
   .js .site-nav ul a { display: block; padding: 11px 2px; font-size: 1.0625rem; }
   .intro { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  /* Phones: photo, then name and bio, then the links. */
+  .intro-side { display: contents; }
   .intro-photo { order: -1; justify-self: center; }
   .intro-photo img { width: 150px; height: 150px; }
   .name { font-size: 1.875rem; }
   .role { margin-bottom: 14px; }
   /* The row wraps here, so spacing replaces the slashes (no slash left dangling at a line end). */
-  .contacts { gap: 8px 18px; margin-top: 20px; }
-  .contacts .sep { display: none; }
   .paper-links .sep { margin: 0 6px; }
   .callout { margin-top: 24px; }
   section { margin-top: 40px; }

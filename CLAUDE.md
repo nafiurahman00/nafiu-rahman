@@ -54,7 +54,7 @@ A static site deployed by Vercel from `main` to https://nafiu-rahman.vercel.app.
   - **On phones** (below 720px) the links fold behind a ☰ button next to ◐ (the owner asked for a hamburger). It opens a list under the name and closes on a second tap, a tap outside, or Escape. Both icons stay in the button and CSS shows one: an earlier version swapped the button's HTML mid-tap and ignored some taps. The head script adds a `js` class, and the links fold only when it is present, so without JavaScript they stay visible.
   - **Home** shows, in order:
     - the name centered over the bio, with a round photo on the right
-    - a centered row of profile links, each with its official logo (Font Awesome Free paths, CC BY 4.0, inlined in `render.js`), separated by "/" (on phones the slashes are dropped and the links are spaced instead)
+    - under the photo, the profile links as plain text on two centered lines, separated by "/": "Email / CV / Scholar / ORCID", then "GitHub / LinkedIn / BRAC Profile" (`CONTACT_LINES` in `render.js`). The owner asked for this after the earlier full-width row with logos looked too spread out: no icons, as in the template. The right column takes the width of its widest line. On phones the order is photo, name and bio, then the links.
     - short dated news
   - **The other pages** go straight into their sections, each with a ruled heading. A visually hidden `<h1>` names the page for screen readers.
 - **Fonts and photo:** Lato throughout, and a circular photo (the owner asked for circular earlier, even though the reference uses a rounded rectangle).

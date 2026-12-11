@@ -593,6 +593,21 @@
       ]
     },
     {
+      "repo": "huggingface/transformers",
+      "url": "https://github.com/huggingface/transformers",
+      "description": "The model-definition framework for state-of-the-art machine learning models in text, vision, audio and multimodal models, for both inference and training.",
+      "contributions": [
+        {
+          "text": "Made AutoTokenizer name the missing library when sentencepiece or protobuf is not installed, instead of rejecting Marian, M2M100 and Speech2Text checkpoints as unrecognized or asking for tiktoken",
+          "pr": 51129,
+          "url": "https://github.com/huggingface/transformers/pull/51129",
+          "issue": 50948,
+          "issueUrl": "https://github.com/huggingface/transformers/issues/50948",
+          "status": "merged"
+        }
+      ]
+    },
+    {
       "repo": "pylint-dev/astroid",
       "url": "https://github.com/pylint-dev/astroid",
       "description": "The Python source code representation behind pylint.",

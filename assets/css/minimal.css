@@ -226,19 +226,19 @@ section > h2 {
 .news-list li { margin-bottom: 3px; }
 .news-date { color: var(--soft); font-variant-numeric: tabular-nums; }
 
-/* Papers, grouped under a year with a rule. */
-.year {
+/* Papers, grouped by kind (conference, workshop, journal, ...) under a heading with a rule. */
+.group {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin: 22px 0 12px;
-  color: var(--faint);
-  font-size: 0.9375rem;
+  margin: 30px 0 12px;
+  color: var(--head);
+  font-size: 1.0625rem;
   font-weight: 700;
-  font-variant-numeric: tabular-nums;
+  scroll-margin-top: 16px;
 }
-.year::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.note + .year { margin-top: 14px; }
+.group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.note + .group { margin-top: 14px; }
 
 .papers, .items, .entries { padding: 0; list-style: none; }
 .paper { margin-bottom: 20px; }

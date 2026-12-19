@@ -1,5 +1,12 @@
 [
   {
+    "date": "December 2026",
+    "title": "Paper Accepted at ICLR 2027",
+    "short": "Our paper [AgentTell] is accepted to ICLR 2027!",
+    "description": "Our paper 'AgentTell: Behavioural Side-Channel Leakage in Browser-Use Agents' has been accepted at the 15th International Conference on Learning Representations (ICLR 2027).",
+    "link": "https://arxiv.org/abs/2609.32915"
+  },
+  {
     "date": "October 2026",
     "title": "New Preprint: Covered Is Not Checked",
     "short": "Our preprint [Covered Is Not Checked], with Cemil Canbaz and Dr. Soneya Binta Hossain, is on arXiv.",

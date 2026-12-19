@@ -50,7 +50,7 @@ var NAME = data.profile.name;
 var PAGES = [
   { file: 'index.html', nav: 'home', title: NAME, intro: true, sections: ['news'],
     desc: 'Md Nafiu Rahman - Lecturer at BRAC University, CS Graduate from BUET. Research in Software Engineering, AI4SE, and LLM-based secret detection.' },
-  { file: 'research.html', nav: 'publications', title: 'Publications', sections: ['publications', 'under-review'],
+  { file: 'research.html', nav: 'publications', title: 'Publications', sections: ['publications'],
     desc: 'Publications, manuscripts under review and preprints by Md Nafiu Rahman.' },
   { file: 'work.html', nav: 'experience', title: 'Experience', sections: ['experience'],
     desc: 'Work experience of Md Nafiu Rahman.' },

@@ -1,6 +1,18 @@
 {
   "conferencePapers": [
     {
+      "title": "AgentTell: Behavioural Side-Channel Leakage in Browser-Use Agents",
+      "authors": "Asif Shahriar*, Md Nafiu Rahman*, Sadif Ahmed*, Farig Sadeque, Md Rizwan Parvez",
+      "venue": "International Conference on Learning Representations (ICLR 2027)",
+      "Link": "https://arxiv.org/abs/2609.32915",
+      "preprintLink": "https://arxiv.org/abs/2609.32915",
+      "description": "Browser-use agents often carry information in their context as they move between websites. While it may be necessary for task completion, it also creates a privacy risk, especially when the information contains a private fact regarding the user. For example, an agent may learn a user's affiliation after reading a membership record. If it later selects a registration option specific to that affiliation on another website instead of a general option, the information gets leaked. In this work, we define and study behavioural side-channel leakage in browser-use agents, where an agent's actions inadvertently reveal private information (secret) retained from a prior website, despite an explicit instruction not to disclose it. We introduce AgentTell, a benchmark of 20 scenarios and 100 tasks in which an agent acquires a secret on one website and then completes a task on another website that offers secret-specific actions alongside a general action that reveals nothing. Our evaluation across 9,760 sessions on six backbones shows that agents carrying a secret reveal it through their actions in 61.1% of sessions. Even when agents explicitly state in memory that the secret must not be shared, they still reveal it in 56.7% of those sessions. Moreover, in 34.5% of leaking sessions, their final responses falsely assure users that the secret was not disclosed. These findings show that agents often fail to recognize side-channel leakage as a privacy risk.",
+      "year": "2027",
+      "status": "Accepted",
+      "codeLink": "https://github.com/kagnlp/AgentTell",
+      "bibtex": "@inproceedings{shahriar2027agenttell,\n  title     = {AgentTell: Behavioural Side-Channel Leakage in Browser-Use Agents},\n  author    = {Shahriar, Asif and Rahman, Md Nafiu and Ahmed, Sadif and Sadeque, Farig and Parvez, Md Rizwan},\n  booktitle = {The Fifteenth International Conference on Learning Representations (ICLR)},\n  year      = {2027},\n  note      = {To appear},\n  url       = {https://arxiv.org/abs/2609.32915}\n}"
+    },
+    {
       "title": "An Empirical Study of Security Calibration in Large Language Models for Code",
       "authors": "Mohammed Latif Siddiq, Md Nafiu Rahman, Joanna C. S. Santos",
       "venue": "IEEE International Conference on Software Maintenance and Evolution (ICSME 2026), Research Track",
@@ -87,17 +99,6 @@
       "year": "2026",
       "status": "Under Review",
       "bibtex": "@misc{rahman2026covered,\n  title         = {Covered Is Not Checked: Which Branch Outcomes Would Your Tests Notice?},\n  author        = {Rahman, Md Nafiu and Canbaz, Cemil and Hossain, Soneya Binta},\n  year          = {2026},\n  eprint        = {2610.33708},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.SE},\n  url           = {https://arxiv.org/abs/2610.33708}\n}"
-    },
-    {
-      "title": "AgentTell: Behavioural Side-Channel Leakage in Browser-Use Agents",
-      "authors": "Asif Shahriar*, Md Nafiu Rahman*, Sadif Ahmed*, Farig Sadeque, Md Rizwan Parvez",
-      "Link": "https://arxiv.org/abs/2609.32915",
-      "preprintLink": "https://arxiv.org/abs/2609.32915",
-      "description": "Browser-use agents often carry information in their context as they move between websites. While it may be necessary for task completion, it also creates a privacy risk, especially when the information contains a private fact regarding the user. For example, an agent may learn a user's affiliation after reading a membership record. If it later selects a registration option specific to that affiliation on another website instead of a general option, the information gets leaked. In this work, we define and study behavioural side-channel leakage in browser-use agents, where an agent's actions inadvertently reveal private information (secret) retained from a prior website, despite an explicit instruction not to disclose it. We introduce AgentTell, a benchmark of 20 scenarios and 100 tasks in which an agent acquires a secret on one website and then completes a task on another website that offers secret-specific actions alongside a general action that reveals nothing. Our evaluation across 9,760 sessions on six backbones shows that agents carrying a secret reveal it through their actions in 61.1% of sessions. Even when agents explicitly state in memory that the secret must not be shared, they still reveal it in 56.7% of those sessions. Moreover, in 34.5% of leaking sessions, their final responses falsely assure users that the secret was not disclosed. These findings show that agents often fail to recognize side-channel leakage as a privacy risk.",
-      "year": "2026",
-      "status": "Under Review",
-      "codeLink": "https://github.com/kagnlp/AgentTell",
-      "bibtex": "@misc{shahriar2026agenttell,\n  title         = {AgentTell: Behavioural Side-Channel Leakage in Browser-Use Agents},\n  author        = {Shahriar, Asif and Rahman, Md Nafiu and Ahmed, Sadif and Sadeque, Farig and Parvez, Md Rizwan},\n  year          = {2026},\n  eprint        = {2609.32915},\n  archivePrefix = {arXiv},\n  primaryClass  = {cs.CR},\n  url           = {https://arxiv.org/abs/2609.32915}\n}"
     },
     {
       "title": "From Codebases to LLMs: Non-Inclusive Naming in Linux Foundation Repositories",

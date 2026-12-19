@@ -127,9 +127,9 @@ function newsHTML(news) {
 /* ------------------------------------------------------------- publications */
 
 /* "IEEE International ... (ICSME 2026), Research Track" -> "ICSME 2026, Research Track";
-   the full name stays in the tooltip. No venue: the status (Under Review, Preprint). */
+   the full name stays in the tooltip. No venue: the status and year ("Under Review, 2026"). */
 function venueLine(p) {
-  if (!p.venue) return esc(p.status || 'Preprint');
+  if (!p.venue) return esc((p.status || 'Preprint') + (p.year ? ', ' + p.year : ''));
   var m = p.venue.match(/\(([^()]*\d{4})\)\s*(.*)$/);
   if (!m) return esc(p.venue);
   var rest = m[2].replace(/^,\s*/, '');
@@ -142,6 +142,7 @@ function paperHTML(p, id, me) {
   if (p.pdfLink) links.push(extLink(p.pdfLink, 'pdf'));
   if (p.preprintLink && p.preprintLink !== p.Link) links.push(extLink(p.preprintLink, 'arXiv'));
   if (p.codeLink) links.push(extLink(p.codeLink, 'code'));
+  if (p.modelLink) links.push(extLink(p.modelLink, 'model'));
   if (p.bibtex) links.push('<button class="link-btn" type="button" data-panel="' + id + '" aria-expanded="false">bibtex</button>');
   var html = '<li class="paper"><div class="paper-title">' + (p.Link ? extLink(p.Link, esc(p.title)) : esc(p.title)) + '</div>' +
     '<div class="paper-authors">' + highlightAuthor(p.authors, me) + '</div>' +
@@ -155,19 +156,24 @@ function paperHTML(p, id, me) {
   return html + '</li>';
 }
 
-/* Papers from the given categories (in that order), grouped under year headings, newest first. */
-function papersByYear(research, keys, me) {
-  var years = {}, order = [];
-  keys.forEach(function (k) {
-    (research[k] || []).forEach(function (p, i) {
-      var y = String(p.year || '');
-      if (!years[y]) { years[y] = []; order.push(y); }
-      years[y].push(paperHTML(p, k + '_' + i, me));
-    });
-  });
-  order.sort(function (a, b) { return (+b || 0) - (+a || 0); });
-  return order.map(function (y) {
-    return (y ? '<h3 class="year">' + esc(y) + '</h3>' : '') + '<ul class="papers">' + years[y].join('') + '</ul>';
+/* The kinds of paper, in the CV's order. key is the research.json list; kinds with no papers
+   are left out. "under-review" was once a section of its own, so its anchor is kept. */
+var PAPER_GROUPS = [
+  { key: 'conferencePapers', id: 'conference', title: 'Conference Papers' },
+  { key: 'workshopPapers', id: 'workshop', title: 'Workshop Papers' },
+  { key: 'journalPapers', id: 'journal', title: 'Journal Papers' },
+  { key: 'manuscriptsUnderReview', id: 'under-review', title: 'Manuscripts Under Review' },
+  { key: 'manuscriptsUnderPreparation', id: 'in-preparation', title: 'Manuscripts Under Preparation' },
+  { key: 'preprints', id: 'preprints', title: 'Preprints' }
+];
+
+/* Papers grouped by kind, newest first within each (papers of one year keep the data's order). */
+function papersByKind(research, me) {
+  return PAPER_GROUPS.map(function (g) {
+    var papers = (research[g.key] || []).slice().sort(function (a, b) { return (+b.year || 0) - (+a.year || 0); });
+    if (!papers.length) return '';
+    return '<h3 class="group" id="' + g.id + '">' + g.title + '</h3><ul class="papers">' +
+      papers.map(function (p, i) { return paperHTML(p, g.key + '_' + i, me); }).join('') + '</ul>';
   }).join('');
 }
 
@@ -349,19 +355,13 @@ var NAV = [
   { id: 'skills', label: 'Skills', href: 'skills.html' }
 ];
 
-function accepted(d) {
-  return papersByYear(d.research, ['conferencePapers', 'journalPapers', 'workshopPapers'], d.profile.name);
-}
 var EQUAL = '<p class="note"><sup>*</sup> Equal contribution</p>';
 
 /* Every section a page can hold, by id. The id is also the section's anchor, which the
    forwarding pages at old addresses point to (build.js REDIRECTS). */
 var SECTIONS = {
   'news': { title: 'News', body: function (d) { return newsHTML(d.news); } },
-  'publications': { title: 'Publications', body: function (d) { var html = accepted(d); return html ? EQUAL + html : ''; } },
-  'under-review': { title: 'Under Review and Preprints', body: function (d) {
-    return papersByYear(d.research, ['manuscriptsUnderReview', 'manuscriptsUnderPreparation', 'preprints'], d.profile.name);
-  } },
+  'publications': { title: 'Publications', body: function (d) { var html = papersByKind(d.research, d.profile.name); return html ? EQUAL + html : ''; } },
   'experience': { title: 'Experience', body: function (d) { return workList(d.work); } },
   'education': { title: 'Education', body: function (d) { return educationList(d.education); } },
   'talks': { title: 'Talks', body: function (d) { return (d.talks || []).length ? talksList(d.talks) : ''; } },

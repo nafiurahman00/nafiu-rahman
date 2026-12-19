@@ -6,7 +6,7 @@ A static site deployed by Vercel from `main` to https://nafiu-rahman.vercel.app.
 - `data/*.json` holds all the content (profile, news, publications, experience, education, projects, open source, talks, services, skills, awards).
 - The site has **one page per section** (the owner's choice on 2026-12-10, as on the old site), linked from a menu at the top of each one:
   - **Home** (`index.html`): the intro (name, bio, photo, profile links) and the news box. Nothing else, at the owner's request. News has no page of its own (the owner removed it).
-  - **Publications** (`research.html`): accepted papers, then under review and preprints.
+  - **Publications** (`research.html`): one section, with the papers grouped by kind as on the CV.
   - **Experience** (`work.html`), **Education** (`education.html`), **Talks** (`talks.html`), **Service** (`services.html`), **Awards** (`awards.html`), **Skills** (`skills.html`): one section each.
   - **Projects** (`projects.html`): open source contributions, then projects.
 - `scripts/build.js` writes the pages:
@@ -65,13 +65,13 @@ A static site deployed by Vercel from `main` to https://nafiu-rahman.vercel.app.
   - On hover they turn orange, `#a64f06`.
   - In the gray theme, links are `#93d4f6` and the hover is `#ffc48a`.
   - Links inside running text are underlined. Standalone links (paper, project and talk titles, and the link rows) underline on hover.
-- **Papers:** a bold blue title, then the authors with the owner in bold, then the venue line as "**ABBR YYYY**, Track" (the full venue name is in the tooltip), then `paper / arXiv / code / bibtex`. Papers are grouped under year headings. Accepted papers go in Publications; under-review papers and preprints go in their own section.
+- **Papers:** a bold blue title, then the authors with the owner in bold, then the venue line as "**ABBR YYYY**, Track" (the full venue name is in the tooltip), then `paper / arXiv / code / model / bibtex` (each only when the data has it; `modelLink` gives `model`). Papers are grouped by kind under the CV's headings, in the CV's order (the owner asked on 2026-12-19): Conference, Workshop, Journal, Manuscripts Under Review, Preprints (`PAPER_GROUPS` in `render.js`), newest first in each.
 - **News:** each item is one line, written as `[YYYY.MM] text`. On Home all items sit in a box about seven lines tall that scrolls, with a fade at the bottom edge that `minimal.js` removes at the end of the list. The News page lists them without the box.
 - **Home text:** the bio is followed by "All of my publications can be found here." The link goes to `research.html`. The owner chose "here" knowingly, even though Lighthouse flags it.
 - **No callout:** the owner removed the "applying to PhD programs" line. Don't add one back unless asked.
 
 ## Data conventions
-- `research.json` authors: a trailing `*` marks equal contribution, and the owner's name is shown in bold. The venue line comes from the "(ABBR YYYY)" in the venue string plus whatever follows it (the track). Without a venue, the `status` is shown (Under Review, Preprint).
+- `research.json` authors: a trailing `*` marks equal contribution, and the owner's name is shown in bold. The venue line comes from the "(ABBR YYYY)" in the venue string plus whatever follows it (the track). Without a venue, the `status` and year are shown ("Under Review, 2026").
 - `opensource.json`: only PRs with `"status": "merged"` are shown. Setting `"hidden": true` keeps an entry in the data without showing it.
 - `profile.json`:
   - The `title` is written as "Role | Place" and shown as "Role, Place".

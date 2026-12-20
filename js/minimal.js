@@ -1,4 +1,4 @@
-/* Buttons on the pre-built page: the theme toggle, the phone menu and the BibTeX show/copy buttons.
+/* Buttons on the pre-built page: the theme toggle, the phone menu, the Follow list and the BibTeX show/copy buttons.
    The page itself is written by scripts/build.js from data/*.json. */
 (function () {
   var root = document.documentElement;
@@ -20,25 +20,30 @@
     });
   }
 
-  /* Folded menu (the button only shows below 1024px): opens the page list under the masthead.
-     Closes on a second tap, a tap outside the menu, or Escape. */
-  var nav = document.getElementById('site-nav');
-  var menu = document.getElementById('menu-toggle');
-  if (nav && menu) {
-    var setMenu = function (open) {
-      nav.classList.toggle('nav-open', open);
-      menu.setAttribute('aria-expanded', open ? 'true' : 'false');
-      menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  /* The two lists that fold behind a button below 1024px: the page menu and the profile links
+     (Follow). Each closes on a second tap, a tap outside it, or Escape. */
+  var fold = function (box, btn, cls, onChange) {
+    if (!box || !btn) return;
+    var isOpen = function () { return box.classList.contains(cls); };
+    var set = function (open) {
+      box.classList.toggle(cls, open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (onChange) onChange(open);
     };
-    menu.addEventListener('click', function () { setMenu(!nav.classList.contains('nav-open')); });
+    btn.addEventListener('click', function () { set(!isOpen()); });
     document.addEventListener('click', function (e) {
       var path = e.composedPath ? e.composedPath() : [e.target];
-      if (nav.classList.contains('nav-open') && path.indexOf(nav) === -1 && !nav.contains(e.target)) setMenu(false);
+      if (isOpen() && path.indexOf(box) === -1 && !box.contains(e.target)) set(false);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && nav.classList.contains('nav-open')) { setMenu(false); menu.focus(); }
+      if (e.key === 'Escape' && isOpen()) { set(false); btn.focus(); }
     });
-  }
+  };
+  var menu = document.getElementById('menu-toggle');
+  fold(document.getElementById('site-nav'), menu, 'nav-open', function (open) {
+    menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  fold(document.getElementById('follow'), document.getElementById('follow-toggle'), 'is-open');
 
   /* News box: drop the bottom fade once the list is scrolled to its end (or does not overflow). */
   var box = document.querySelector('.news-box');

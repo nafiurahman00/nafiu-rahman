@@ -83,7 +83,8 @@ function sidebarHTML(profile, home) {
 }
 
 /* Place, then email, CV, Scholar, ORCID, GitHub, LinkedIn and the BRAC profile, one per line with
-   an icon, as in the theme. Links whose profile field is unset are left out. */
+   an icon, as in the theme. Links whose profile field is unset are left out. Below 1024px the list
+   opens from the Follow button, which js/minimal.js wires up. */
 function profileLinksHTML(profile) {
   var items = [];
   var link = function (name, href, label, ext) {
@@ -99,12 +100,14 @@ function profileLinksHTML(profile) {
   if (profile.github) link('github', profile.github, 'GitHub', true);
   if (profile.linkedin) link('linkedin', profile.linkedin, 'LinkedIn', true);
   if (profile.facultySites && profile.facultySites.length) link('faculty', profile.facultySites[0].url, 'BRAC Profile', true);
-  return '<ul class="profile-links">' + items.join('') + '</ul>';
+  return '<div class="follow" id="follow">' +
+    '<button class="follow-btn" id="follow-toggle" type="button" aria-controls="profile-links" aria-expanded="false">Follow</button>' +
+    '<ul class="profile-links" id="profile-links">' + items.join('') + '</ul></div>';
 }
 
-/* Home opens with the bio. */
+/* Home opens with the bio, without a heading (the owner's choice). */
 function introHTML(profile) {
-  return '<section id="about"><h2 class="page-title">About Me</h2>' +
+  return '<section id="about" aria-label="About">' +
     '<p class="bio">' + profile.bio + ' All of my publications can be found <a href="research.html">here</a>.</p>' +
     calloutHTML(profile) + '</section>';
 }

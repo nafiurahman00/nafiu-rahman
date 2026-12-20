@@ -5,7 +5,7 @@ A static site deployed by Vercel from `main` to https://nafiu-rahman.vercel.app.
 ## How it is built
 - `data/*.json` holds all the content (profile, news, publications, experience, education, projects, open source, talks, services, skills, awards).
 - The site has **one page per section** (the owner's choice on 2026-12-10, as on the old site), linked from a menu at the top of each one:
-  - **Home** (`index.html`): the bio ("About Me") and the news box beside the profile sidebar. Nothing else, at the owner's request. News has no page of its own (the owner removed it).
+  - **Home** (`index.html`): the bio and the news box beside the profile sidebar. Nothing else, at the owner's request. News has no page of its own (the owner removed it).
   - **Publications** (`research.html`): one section, with the papers grouped by kind as on the CV.
   - **Experience** (`work.html`), **Education** (`education.html`), **Talks** (`talks.html`), **Service** (`services.html`), **Awards** (`awards.html`), **Skills** (`skills.html`): one section each.
   - **Projects** (`projects.html`): open source contributions, then projects.
@@ -15,7 +15,7 @@ A static site deployed by Vercel from `main` to https://nafiu-rahman.vercel.app.
   - `REDIRECTS` lists retired addresses (`'old.html': 'page.html#section'`). For each one it writes a small `noindex` page that forwards to the section. Only `news.html` is listed now: it forwards to `index.html#news`.
   - The build fails before writing anything if a page, menu entry or forwarding target names something that does not exist.
 - `scripts/render.js` turns the data into HTML: the masthead and menu (`NAV`), the profile sidebar, the bio, the optional callout, the news, and every section (`SECTIONS`, keyed by id; the id is also the section's anchor). It runs only at build time and is never sent to browsers.
-- `js/minimal.js` (about 3 KB) only wires up the theme toggle, the phone menu, the news-box fade and the BibTeX show/copy buttons. It does no rendering and fetches no data.
+- `js/minimal.js` (about 3 KB) only wires up the theme toggle, the phone menu, the Follow list, the news-box fade and the BibTeX show/copy buttons. It does no rendering and fetches no data.
 - `assets/fonts/` holds self-hosted Lato 400 and 700 (Latin and Latin Extended), under the SIL OFL in `OFL.txt`. Nothing is loaded from Google Fonts.
 
 ## Commands
@@ -52,7 +52,7 @@ A static site deployed by Vercel from `main` to https://nafiu-rahman.vercel.app.
   - **Masthead** on every page: the name (links Home) on the left, the page links and the ◐ theme toggle on the right. A thick bar marks the current page and slides in under the others on hover.
   - **Profile sidebar** on the left of every page: round photo, name, role, then place, Email, CV, Google Scholar, ORCID, GitHub, LinkedIn and BRAC Profile, one per line with Font Awesome icons (`ICONS` in `render.js`). It stays in view while scrolling.
   - **The page** starts with a bold title. A page with one section shows that section's title; Projects has two sections, so `build.js` gives it its own `heading`. Section and paper-group headings are bold with a rule under them.
-  - **Below 1024px** the links fold behind a ☰ button next to ◐ (the owner asked for a hamburger) and open as a boxed list. It closes on a second tap, a tap outside, or Escape. Both icons stay in the button and CSS shows one: an earlier version swapped the button's HTML mid-tap and ignored some taps. The head script adds a `js` class, and the links fold only when it is present, so without JavaScript they stay visible. The sidebar shows above the bio on Home (photo, name, links) and is hidden on the other pages.
+  - **Below 1024px** the links fold behind a ☰ button next to ◐ (the owner asked for a hamburger) and open as a boxed list. It closes on a second tap, a tap outside, or Escape. Both icons stay in the button and CSS shows one: an earlier version swapped the button's HTML mid-tap and ignored some taps. The head script adds a `js` class, and the links fold only when it is present, so without JavaScript they stay visible. The sidebar becomes one row at the top of every page, as on the theme's phone layout (the owner asked on 2026-12-20): small photo, name and role, and a Follow button that opens the links as a boxed list. The place is left out there. It closes the same ways as the menu.
 - **Fonts and photo:** Lato throughout (the owner asked to keep it on 2026-12-20, in place of the theme's system fonts), with type that grows from 16px to 18px with the screen. A circular photo with a thin ring.
 - **Line breaks:** don't force them, and don't use `text-wrap: balance` or `pretty`. Titles should break only at the column edge.
 - **Alignment:** text is left-aligned, the bio included. The owner chose this over justified text, which left wide gaps between words.
@@ -63,7 +63,7 @@ A static site deployed by Vercel from `main` to https://nafiu-rahman.vercel.app.
   - Links inside running text are underlined. Standalone links (paper, project and talk titles, and the link rows) underline on hover.
 - **Papers:** a bold teal title, then the authors with the owner in bold, then the venue line as "**ABBR YYYY**, Track" (the full venue name is in the tooltip), then `paper / arXiv / code / model / bibtex` (each only when the data has it; `modelLink` gives `model`). Papers are grouped by kind under the CV's headings, in the CV's order (the owner asked on 2026-12-19): Conference, Workshop and Special Track, Journal, Manuscripts Under Review, Preprints (`PAPER_GROUPS` in `render.js`), newest first in each. The FSE 2026 tool demo goes in Workshop and Special Track, not Conference (the owner asked on 2026-12-20); its data key is still `workshopPapers`.
 - **News:** each item is one line, written as `[YYYY.MM] text`. On Home all items sit in a box about seven lines tall that scrolls, with a fade at the bottom edge that `minimal.js` removes at the end of the list.
-- **Home text:** the bio is short and compact, one paragraph (the owner asked on 2026-12-20), and ends with "All of my publications can be found here." The link goes to `research.html`. The owner chose "here" knowingly, even though Lighthouse flags it.
+- **Home text:** the bio has no heading (the owner removed "About Me" on 2026-12-20). It is short and compact, one paragraph (the owner asked on 2026-12-20), and ends with "All of my publications can be found here." The link goes to `research.html`. The owner chose "here" knowingly, even though Lighthouse flags it.
 - **No callout:** the owner removed the "applying to PhD programs" line. Don't add one back unless asked.
 
 ## Data conventions

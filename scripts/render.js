@@ -160,7 +160,7 @@ function paperHTML(p, id, me) {
    are left out. "under-review" was once a section of its own, so its anchor is kept. */
 var PAPER_GROUPS = [
   { key: 'conferencePapers', id: 'conference', title: 'Conference Papers' },
-  { key: 'workshopPapers', id: 'workshop', title: 'Workshop Papers' },
+  { key: 'workshopPapers', id: 'workshop', title: 'Workshop and Special Track Papers' },
   { key: 'journalPapers', id: 'journal', title: 'Journal Papers' },
   { key: 'manuscriptsUnderReview', id: 'under-review', title: 'Manuscripts Under Review' },
   { key: 'manuscriptsUnderPreparation', id: 'in-preparation', title: 'Manuscripts Under Preparation' },

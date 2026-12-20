@@ -1,5 +1,5 @@
 /* Builds the site from data/*.json: Home (intro and news) plus one finished page per section
-   (Publications, Experience, Education, Projects, Talks, Service, Awards, Skills), and a small
+   (Publications, Experience, Education, Projects, Talks, Service, Awards), and a small
    forwarding page at each retired address listed in REDIRECTS. The first response a visitor
    gets is the whole page (no script or data request before anything shows).
 
@@ -64,15 +64,13 @@ var PAGES = [
   { file: 'services.html', nav: 'service', title: 'Service', sections: ['service'],
     desc: 'Professional services and reviewing roles of Md Nafiu Rahman.' },
   { file: 'awards.html', nav: 'awards', title: 'Awards', sections: ['awards'],
-    desc: 'Honors and awards received by Md Nafiu Rahman.' },
-  { file: 'skills.html', nav: 'skills', title: 'Skills', sections: ['skills'],
-    desc: 'Technical skills of Md Nafiu Rahman.' }
+    desc: 'Honors and awards received by Md Nafiu Rahman.' }
 ];
 PAGES.forEach(function (p) { if (!p.intro) p.heading = p.heading || p.title; });
 
-/* Retired addresses that forward to a section ('old.html': 'page.html#section-id'), so old
+/* Retired addresses that forward to a page or section ('old.html': 'page.html#section-id'), so old
    links and bookmarks still work. */
-var REDIRECTS = { 'news.html': 'index.html#news' };
+var REDIRECTS = { 'news.html': 'index.html#news', 'skills.html': 'index.html' };
 
 // Catch mistakes before anything is written: menu ids, section ids and forwarding targets.
 var byFile = {};
@@ -84,7 +82,7 @@ PAGES.forEach(function (p) {
 });
 Object.keys(REDIRECTS).forEach(function (f) {
   var t = REDIRECTS[f].split('#');
-  if (!byFile[t[0]] || byFile[t[0]].sections.indexOf(t[1]) === -1) throw new Error(f + ' forwards to a missing section: ' + REDIRECTS[f]);
+  if (!byFile[t[0]] || (t[1] && byFile[t[0]].sections.indexOf(t[1]) === -1)) throw new Error(f + ' forwards to a missing section: ' + REDIRECTS[f]);
 });
 
 /* Lato, self-hosted (SIL OFL 1.1, assets/fonts/OFL.txt). Declared in the page itself so the
@@ -186,7 +184,7 @@ function page(p) {
 function forward(target) {
   var page = target.split('#')[0];
   return '<!DOCTYPE html>\n<html lang="en">\n' +
-    '<!-- Built by scripts/build.js: this address forwards to the section that now holds it. -->\n<head>\n' +
+    '<!-- Built by scripts/build.js: this address forwards to the page that replaces it. -->\n<head>\n' +
     '\t<meta charset="utf-8">\n\t<title>' + NAME + '</title>\n' +
     '\t<meta name="robots" content="noindex">\n' +
     '\t<link rel="canonical" href="' + SITE + (page === 'index.html' ? '/' : '/' + page) + '">\n' +

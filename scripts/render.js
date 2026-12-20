@@ -199,7 +199,7 @@ function papersByKind(research, me) {
   }).join('');
 }
 
-/* ------------------------------------------------------------- experience, education, talks, service, skills, awards */
+/* ------------------------------------------------------------- experience, education, talks, service, awards */
 
 /* Date lists and helpers shared with the experience, education and talks sections. */
 function shortDate(d) {
@@ -303,20 +303,6 @@ function serviceList(services) {
   return rows ? '<div class="kv">' + rows + '</div>' : '<p>No service listed yet.</p>';
 }
 
-function skillItems(list) {
-  return list.map(function (x) { return '<span class="skill">' + esc(x) + '</span>'; }).join(', ');
-}
-
-function skillsList(skills) {
-  if (!skills) return '';
-  var rows = '';
-  Object.keys(skills.technicalSkills || {}).forEach(function (cat) {
-    rows += kvRow(cat, skillItems(skills.technicalSkills[cat]));
-  });
-  if (skills.spokenLanguages) rows += kvRow('Spoken Languages', skillItems(skills.spokenLanguages));
-  return '<div class="kv">' + rows + '</div>';
-}
-
 function awardsList(achievements) {
   return '<ul class="simple-list">' + achievements.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>';
 }
@@ -373,8 +359,7 @@ var NAV = [
   { id: 'projects', label: 'Projects', href: 'projects.html' },
   { id: 'talks', label: 'Talks', href: 'talks.html' },
   { id: 'service', label: 'Service', href: 'services.html' },
-  { id: 'awards', label: 'Awards', href: 'awards.html' },
-  { id: 'skills', label: 'Skills', href: 'skills.html' }
+  { id: 'awards', label: 'Awards', href: 'awards.html' }
 ];
 
 var EQUAL = '<p class="note"><sup>*</sup> Equal contribution</p>';
@@ -390,8 +375,7 @@ var SECTIONS = {
   'service': { title: 'Service', body: function (d) { return serviceList(d.services); } },
   'awards': { title: 'Honors and Awards', body: function (d) { return (d.achievements || []).length ? awardsList(d.achievements) : ''; } },
   'open-source': { title: 'Open Source Contributions', body: function (d) { return openSourceHTML(d.opensource); } },
-  'projects': { title: 'Projects', body: function (d) { return projectsHTML(d.projects); } },
-  'skills': { title: 'Technical Skills', body: function (d) { return skillsList(d.skills); } }
+  'projects': { title: 'Projects', body: function (d) { return projectsHTML(d.projects); } }
 };
 
 /* The masthead: the name (links Home), the page links with the current one marked, the theme

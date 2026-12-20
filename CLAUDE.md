@@ -7,12 +7,12 @@ A static site deployed by Vercel from `main` to https://nafiu-rahman.vercel.app.
 - The site has **one page per section** (the owner's choice on 2026-12-10, as on the old site), linked from a menu at the top of each one:
   - **Home** (`index.html`): the bio and the news box beside the profile sidebar. Nothing else, at the owner's request. News has no page of its own (the owner removed it).
   - **Publications** (`research.html`): one section, with the papers grouped by kind as on the CV.
-  - **Experience** (`work.html`), **Education** (`education.html`), **Talks** (`talks.html`), **Service** (`services.html`), **Awards** (`awards.html`), **Skills** (`skills.html`): one section each.
+  - **Experience** (`work.html`), **Education** (`education.html`), **Talks** (`talks.html`), **Service** (`services.html`), **Awards** (`awards.html`): one section each. The owner removed the Skills page on 2026-12-20; `data/skills.json` is kept but not shown.
   - **Projects** (`projects.html`): open source contributions, then projects.
 - `scripts/build.js` writes the pages:
   - `PAGES` sets each page's file, menu entry, title, description and section ids.
   - It writes each page's `<head>` (canonical URL, Open Graph tags, the theme script, the Lato `@font-face` rules, and the CSS inlined from `assets/css/minimal.css`) and its shell around `render.js`'s output.
-  - `REDIRECTS` lists retired addresses (`'old.html': 'page.html#section'`). For each one it writes a small `noindex` page that forwards to the section. Only `news.html` is listed now: it forwards to `index.html#news`.
+  - `REDIRECTS` lists retired addresses (`'old.html': 'page.html#section'`). For each one it writes a small `noindex` page that forwards to the section. `news.html` forwards to `index.html#news`, and `skills.html` to Home.
   - The build fails before writing anything if a page, menu entry or forwarding target names something that does not exist.
 - `scripts/render.js` turns the data into HTML: the masthead and menu (`NAV`), the profile sidebar, the bio, the optional callout, the news, and every section (`SECTIONS`, keyed by id; the id is also the section's anchor). It runs only at build time and is never sent to browsers.
 - `js/minimal.js` (about 3 KB) only wires up the theme toggle, the phone menu, the Follow list, the news-box fade and the BibTeX show/copy buttons. It does no rendering and fetches no data.

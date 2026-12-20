@@ -330,10 +330,9 @@ section + section { margin-top: 2.5rem; }
 .item-list { margin-top: 0.4rem; padding-left: 1.25rem; }
 .item-list li { margin-bottom: 0.3rem; }
 
-/* Service and skills: label on the left, items on the right. */
+/* Service: label on the left, items on the right. */
 .kv-row { display: grid; grid-template-columns: 12.5rem minmax(0, 1fr); gap: 4px 20px; padding: 0.35rem 0; }
 .kv-label { color: var(--head); font-weight: 700; }
-.skill { white-space: nowrap; }
 
 .simple-list { padding-left: 1.25rem; }
 .simple-list li { margin-bottom: 0.4rem; }

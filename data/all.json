@@ -9,7 +9,7 @@
     "orcid": "0009-0008-2620-9538",
     "linkedin": "https://www.linkedin.com/in/mdnafiurahman/",
     "github": "https://github.com/nafiurahman00",
-    "bio": "Hi! I am a Lecturer at BRAC University. In Summer 2026, I was a remote Summer Research Intern at UIUC through the UIUC++ SRSE program. I graduated with honors in CSE from BUET in 2025, where my thesis sparked my passion for Software Engineering research. My work focuses on AI4SE, specifically using Large Language Models for software security problems such as secret detection, and on software testing, where I study whether tests actually check the behavior they cover. My long-term goal is to build intelligent tools that improve developer productivity and software reliability.",
+    "bio": "Hi! I am a Lecturer at BRAC University and a 2025 CSE graduate of BUET. My research is in AI4SE, using Large Language Models for software security problems, and in software testing, where I study whether tests actually check the behavior they cover. In 2026, I was a remote research intern in the <a href=\"https://assert-lab.github.io/\" target=\"_blank\" rel=\"noopener\">AS²ERT Lab</a> at UT Dallas with Dr. Soneya Binta Hossain and in the <a href=\"https://uiuc-srse.github.io/\" target=\"_blank\" rel=\"noopener\">UIUC++ SRSE</a> program with Dr. Shin Hwei Tan.",
     "image": "img/nfu.jpg",
     "imagecaption": "Picture taken at Phe Phe Falls",
     "cv": "cv/Md_Nafiu_Rahman_Resume.pdf",
@@ -593,10 +593,10 @@
           "status": "merged"
         },
         {
-          "text": "Remove deleted test files from the mutants/ copy so stale tests stop killing mutants",
+          "text": "Removed deleted test files from the mutants/ copy, so stale tests no longer kill mutants",
           "pr": 636,
           "url": "https://github.com/boxed/mutmut/pull/636",
-          "status": "open"
+          "status": "merged"
         }
       ]
     },
@@ -763,6 +763,98 @@
               "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/18",
               "issue": 14,
               "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/14"
+            }
+          ]
+        },
+        {
+          "text": "Added selecting several files to download or delete them together",
+          "status": "merged",
+          "prs": [
+            {
+              "pr": 21,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/21",
+              "issue": 15,
+              "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/15"
+            }
+          ]
+        },
+        {
+          "text": "Added a live preview of the math at the cursor, pasting spreadsheet cells as a tabular, starting a project from a template, and dark PDF pages",
+          "status": "merged",
+          "prs": [
+            {
+              "pr": 31,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/31",
+              "issue": 25,
+              "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/25"
+            },
+            {
+              "pr": 29,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/29",
+              "issue": 23,
+              "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/23"
+            },
+            {
+              "pr": 30,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/30",
+              "issue": 24,
+              "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/24"
+            },
+            {
+              "pr": 28,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/28",
+              "issue": 22,
+              "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/22"
+            }
+          ]
+        },
+        {
+          "text": "Added a latexdiff PDF of the changes since a commit, a check of the paper before submission, and review comments on the sources and the PDF",
+          "status": "merged",
+          "prs": [
+            {
+              "pr": 32,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/32",
+              "issue": 26,
+              "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/26"
+            },
+            {
+              "pr": 33,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/33",
+              "issue": 27,
+              "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/27"
+            },
+            {
+              "pr": 41,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/41",
+              "issue": 35,
+              "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/35"
+            }
+          ]
+        },
+        {
+          "text": "Drew only the PDF pages near the view, which cut the redraw of a 73-page paper after a compile from 10 to 19 s down to 0.36 s",
+          "status": "merged",
+          "prs": [
+            {
+              "pr": 40,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/40",
+              "issue": 39,
+              "issueUrl": "https://github.com/offline-tex-editor/offline-tex-editor/issues/39"
+            }
+          ]
+        },
+        {
+          "text": "Made the editor start like an app, with a desktop shortcut and a Quit button, and normalized Windows line endings in AI suggestions",
+          "status": "merged",
+          "prs": [
+            {
+              "pr": 42,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/42"
+            },
+            {
+              "pr": 34,
+              "url": "https://github.com/offline-tex-editor/offline-tex-editor/pull/34"
             }
           ]
         }

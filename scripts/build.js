@@ -46,7 +46,8 @@ DATA_FILES.forEach(function (k) {
 var NAME = data.profile.name;
 
 /* The pages: nav is the menu entry to mark (render.js NAV), sections are render.js SECTIONS
-   ids in order. The home page opens with the intro (name, bio, photo, links). */
+   ids in order. The home page opens with the bio. heading is the title over a page with several
+   sections (it defaults to title); a page with one section shows that section's title. */
 var PAGES = [
   { file: 'index.html', nav: 'home', title: NAME, intro: true, sections: ['news'],
     desc: 'Md Nafiu Rahman - Lecturer at BRAC University, CS Graduate from BUET. Research in Software Engineering, AI4SE, and LLM-based secret detection.' },
@@ -56,7 +57,7 @@ var PAGES = [
     desc: 'Work experience of Md Nafiu Rahman.' },
   { file: 'education.html', nav: 'education', title: 'Education', sections: ['education'],
     desc: 'Education and academic background of Md Nafiu Rahman.' },
-  { file: 'projects.html', nav: 'projects', title: 'Projects', sections: ['open-source', 'projects'],
+  { file: 'projects.html', nav: 'projects', title: 'Projects', heading: 'Open Source and Projects', sections: ['open-source', 'projects'],
     desc: 'Open source contributions and projects by Md Nafiu Rahman.' },
   { file: 'talks.html', nav: 'talks', title: 'Talks', sections: ['talks'],
     desc: 'Talks and presentations by Md Nafiu Rahman.' },
@@ -67,7 +68,7 @@ var PAGES = [
   { file: 'skills.html', nav: 'skills', title: 'Skills', sections: ['skills'],
     desc: 'Technical skills of Md Nafiu Rahman.' }
 ];
-PAGES.forEach(function (p) { if (!p.intro) p.heading = p.title; });
+PAGES.forEach(function (p) { if (!p.intro) p.heading = p.heading || p.title; });
 
 /* Retired addresses that forward to a section ('old.html': 'page.html#section-id'), so old
    links and bookmarks still work. */
@@ -175,7 +176,7 @@ function page(p) {
   var out = '<!DOCTYPE html>\n<html lang="en">\n' +
     '<!-- Built by scripts/build.js from data/*.json. Do not edit by hand: change the data or the\n' +
     '     scripts, then run python3 data/json_merge.py. -->\n\n<head>\n' + head(p) + '</head>\n\n<body>\n';
-  out += '\t<div class="page">' + R.pageHTML(data, p) + '</div>\n';
+  out += '\t' + R.pageHTML(data, p) + '\n';
   out += '\t<script src="' + asset('js/minimal.js') + '" defer></script>\n';
   out += '</body>\n\n</html>\n';
   return out;

@@ -20,7 +20,7 @@
     });
   }
 
-  /* Phone menu (the button only shows below 720px): opens the page list under the name.
+  /* Folded menu (the button only shows below 1024px): opens the page list under the masthead.
      Closes on a second tap, a tap outside the menu, or Escape. */
   var nav = document.getElementById('site-nav');
   var menu = document.getElementById('menu-toggle');

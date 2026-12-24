@@ -29,7 +29,7 @@
   --code-bg: #fafafa;
   --selection: #cfe5ec;
   --github: #171516;
-  --linkedin: #0a66c2;
+  --linkedin: #007bb6;
   --maps: #ea4335;
   --cv: #e8710a;
   --scholar: #4285f4;
@@ -223,6 +223,11 @@ a:focus-visible, button:focus-visible, .news-box:focus-visible {
 .ic { flex: none; width: 1.15em; height: 1.05em; }
 /* Brand colors: Google Maps red for the place, orange for the CV, Google Scholar blue, ORCID
    green, GitHub and LinkedIn. The Gmail logo for Email carries its own colors. */
+/* Lighter, as in Minimal Mistakes, whose sidebar sits at 75% opacity until hovered. Here only the
+   icons fade, so the link text keeps its full contrast. The gray theme's shades are light already. */
+.profile-links .ic { transition: opacity .2s ease-in-out; }
+:root:not([data-theme="dark"]) .profile-links .ic { opacity: 0.75; }
+:root:not([data-theme="dark"]) .profile-links a:hover .ic { opacity: 1; }
 .ic-location { color: var(--maps); }
 .ic-cv { color: var(--cv); }
 .ic-scholar { color: var(--scholar); }

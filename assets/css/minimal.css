@@ -29,7 +29,11 @@
   --code-bg: #fafafa;
   --selection: #cfe5ec;
   --github: #171516;
-  --linkedin: #007bb6;
+  --linkedin: #0a66c2;
+  --maps: #ea4335;
+  --cv: #e8710a;
+  --scholar: #4285f4;
+  --orcid: #a6ce39;
 
   --sans: Lato, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: Monaco, Consolas, "Lucida Console", monospace;
@@ -54,7 +58,13 @@
   --code-bg: #323232;
   --selection: #2f5f78;
   --github: currentColor;
-  --linkedin: currentColor;
+  --linkedin: #70b5f9;
+  /* Google's own lighter shades for dark backgrounds, and LinkedIn's own for its
+     dark mode; ORCID's green is already light. GitHub's logo is plain white there, as on GitHub. */
+  --maps: #f28b82;
+  --cv: #fcad70;
+  --scholar: #8ab4f8;
+  --orcid: #a6ce39;
 }
 
 /* ------------------------------------------------------------------ base */
@@ -211,6 +221,12 @@ a:focus-visible, button:focus-visible, .news-box:focus-visible {
 .follow-btn::before { content: ""; position: absolute; inset: -8px; }
 .follow-btn:hover, .follow-btn[aria-expanded="true"] { background: var(--hover-bg); color: var(--head); }
 .ic { flex: none; width: 1.15em; height: 1.05em; }
+/* Brand colors: Google Maps red for the place, orange for the CV, Google Scholar blue, ORCID
+   green, GitHub and LinkedIn. The Gmail logo for Email carries its own colors. */
+.ic-location { color: var(--maps); }
+.ic-cv { color: var(--cv); }
+.ic-scholar { color: var(--scholar); }
+.ic-orcid { color: var(--orcid); }
 .ic-github { color: var(--github); }
 .ic-linkedin { color: var(--linkedin); }
 
